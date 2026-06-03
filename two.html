@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latitude Digital | AI-Driven Growth Marketing Agency</title>
+    <link rel="icon" type="image/x-icon" href="/images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dp1: #0D0818;
+            --dp2: #150D2B;
+            --dp3: #1E1240;
+            --dp4: #2A1A5A;
+            --dp5: #3D2480;
+            --accent: #8B5CF6;
+            --accent2: #A78BFA;
+            --accent3: #C4B5FD;
+            --neon: #E879F9;
+            --gold: #F59E0B;
+            --gold2: #FDE68A;
+            --white: #FAF9FF;
+            --off: rgba(196,181,253,0.55);
+            --border: rgba(139,92,246,0.18);
+            --border2: rgba(139,92,246,0.35);
+            --g-purple: linear-gradient(135deg, #8B5CF6 0%, #E879F9 100%);
+            --g-gold: linear-gradient(135deg, #F59E0B 0%, #FDE68A 100%);
+            --g-full: linear-gradient(135deg, #3D2480 0%, #8B5CF6 50%, #E879F9 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            background: var(--dp1);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== GRAIN TEXTURE OVERLAY ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.35;
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-36px);
+            transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+        }
+        .reveal-left.visible { opacity: 1; transform: translateX(0); }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(36px);
+            transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+        }
+        .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s;
+            padding: 0;
+        }
+        header.scrolled {
+            background: rgba(13,8,24,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        nav {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 1.6rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+        .logo-fallback {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        .logo-fallback span {
+            background: var(--g-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--accent3);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.25s;
+        }
+        .nav-links a:hover { color: var(--white); }
+
+        .cta-button {
+            background: var(--g-purple);
+            color: white;
+            padding: 0.7rem 1.75rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.83rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .cta-button:hover::after { opacity: 1; }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(139,92,246,0.4); }
+
+        .cta-outline {
+            border: 1px solid var(--accent);
+            color: var(--accent2);
+            background: transparent;
+            padding: 0.65rem 1.6rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.83rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .cta-outline:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* ===== HAMBURGER ===== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: var(--white);
+            transition: all 0.3s;
+            transform-origin: center;
+        }
+        .hamburger.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            background: var(--dp1);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .mobile-menu.active { display: flex; }
+        .mobile-menu a {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+            letter-spacing: -0.01em;
+        }
+        .mobile-menu a:hover { color: var(--accent); }
+        .mobile-menu .cta-button { font-size: 1rem; margin-top: 1rem; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: var(--dp1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Architectural grid lines */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(139,92,246,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139,92,246,0.06) 1px, transparent 1px);
+            background-size: 80px 80px;
+            z-index: 0;
+        }
+
+        /* Diagonal accent bar */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(61,36,128,0.3) 30%, rgba(139,92,246,0.12) 100%);
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-ambient-1 {
+            position: absolute;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(139,92,246,0.2) 0%, transparent 65%);
+            top: -200px; right: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hero-ambient-2 {
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(232,121,249,0.15) 0%, transparent 65%);
+            bottom: -100px; left: 20%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 11rem 3rem 7rem;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 6rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .hero-eyebrow-line {
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+        }
+        .hero-eyebrow-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent2);
+        }
+        .hero-eyebrow-dot {
+            width: 6px; height: 6px;
+            background: var(--neon);
+            border-radius: 50%;
+            animation: blink 2s ease-in-out infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 5.5vw, 5rem);
+            font-weight: 900;
+            line-height: 1.03;
+            color: var(--white);
+            margin-bottom: 1.75rem;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 em {
+            font-style: italic;
+            background: var(--g-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero h1 .gold-text {
+            background: var(--g-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: var(--off);
+            margin-bottom: 2.75rem;
+            max-width: 480px;
+            line-height: 1.9;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+        .hero-cta-ghost {
+            color: var(--accent3);
+            text-decoration: none;
+            font-size: 0.88rem;
+            letter-spacing: 0.06em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s, color 0.3s;
+            padding: 0.7rem 0;
+        }
+        .hero-cta-ghost:hover { gap: 0.85rem; color: var(--white); }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .hero-metric {
+            padding: 1.5rem 1rem;
+            text-align: center;
+            border-right: 1px solid var(--border);
+            background: rgba(139,92,246,0.04);
+            transition: background 0.3s;
+        }
+        .hero-metric:last-child { border-right: none; }
+        .hero-metric:hover { background: rgba(139,92,246,0.1); }
+        .hero-metric-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+        .hero-metric-num span {
+            background: var(--g-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-metric-label {
+            font-size: 0.72rem;
+            color: var(--off);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        /* Hero right */
+        .hero-visual {
+            position: relative;
+        }
+        .hero-img-main {
+            width: 100%;
+            height: 560px;
+            object-fit: cover;
+            border-radius: 2px;
+            display: block;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+            filter: saturate(0.8);
+        }
+        .hero-img-frame {
+            position: absolute;
+            inset: -12px;
+            border: 1px solid var(--border2);
+            border-radius: 2px;
+            pointer-events: none;
+        }
+        .hero-img-badge {
+            position: absolute;
+            bottom: -24px;
+            left: -24px;
+            background: var(--dp2);
+            border: 1px solid var(--border2);
+            border-radius: 4px;
+            padding: 1.25rem 1.5rem;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+            min-width: 180px;
+        }
+        .badge-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--off);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+        .badge-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+        .badge-sub {
+            font-size: 0.72rem;
+            color: #4ade80;
+            margin-top: 0.15rem;
+            font-family: 'Space Mono', monospace;
+        }
+        .hero-img-badge2 {
+            position: absolute;
+            top: 24px;
+            right: -20px;
+            background: rgba(139,92,246,0.9);
+            border-radius: 4px;
+            padding: 1rem 1.25rem;
+            backdrop-filter: blur(8px);
+        }
+        .hero-img-badge2 .badge-label { color: rgba(255,255,255,0.7); }
+        .hero-img-badge2 .badge-value { color: white; }
+
+        /* ===== DIVIDER MARQUEE ===== */
+        .marquee-divider {
+            overflow: hidden;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--dp2);
+            padding: 0.9rem 0;
+        }
+        .marquee-track {
+            display: flex;
+            gap: 3rem;
+            width: max-content;
+            animation: marq 25s linear infinite;
+        }
+        @keyframes marq {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-item {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent2);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .marquee-item::after {
+            content: '✦';
+            color: var(--neon);
+            font-size: 0.65rem;
+        }
+
+        /* ===== NARRATIVE / APPROACH ===== */
+        .narrative {
+            padding: 9rem 3rem;
+            background: var(--dp1);
+            position: relative;
+            overflow: hidden;
+        }
+        .narrative::before {
+            content: '';
+            position: absolute;
+            right: 0; top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(270deg, rgba(61,36,128,0.15) 0%, transparent 100%);
+            pointer-events: none;
+        }
+        .narrative-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .section-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .eyebrow-line {
+            width: 30px;
+            height: 1px;
+            background: var(--accent);
+        }
+        .eyebrow-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .section-title-serif {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.12;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+        .section-title-serif em {
+            font-style: italic;
+            background: var(--g-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-sub {
+            color: var(--off);
+            font-size: 1.05rem;
+            font-weight: 300;
+            max-width: 560px;
+            margin-bottom: 4.5rem;
+            line-height: 1.85;
+        }
+
+        .narrative-steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            position: relative;
+        }
+        .narrative-steps::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--neon), var(--accent), transparent);
+            opacity: 0.5;
+        }
+        .narrative-step {
+            text-align: center;
+            padding: 0 1rem 0;
+            position: relative;
+        }
+        .narrative-step-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .narrative-step-icon {
+            width: 56px; height: 56px;
+            margin: 0 auto 1.5rem;
+            background: var(--dp3);
+            border: 1px solid var(--border2);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            transition: all 0.4s;
+        }
+        .narrative-step:hover .narrative-step-icon {
+            background: rgba(139,92,246,0.25);
+            border-color: var(--accent);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(139,92,246,0.3);
+        }
+        .narrative-step h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+        .narrative-step p {
+            font-size: 0.82rem;
+            color: var(--off);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        .narrative-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 84px;
+            color: var(--accent);
+            font-size: 1rem;
+            opacity: 0.5;
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            padding: 9rem 3rem;
+            background: var(--dp2);
+            position: relative;
+        }
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--border2) 50%, transparent 100%);
+        }
+        .services-grid {
+            max-width: 1440px;
+            margin: 4rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .service-card {
+            background: var(--dp2);
+            overflow: hidden;
+            transition: background 0.4s;
+            position: relative;
+        }
+        .service-card:hover {
+            background: var(--dp3);
+        }
+        .service-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            filter: saturate(0.6) brightness(0.7);
+            transition: filter 0.4s;
+        }
+        .service-card:hover .service-img {
+            filter: saturate(0.8) brightness(0.85);
+        }
+        .service-body {
+            padding: 1.75rem;
+        }
+        .service-tag {
+            display: inline-block;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent2);
+            background: rgba(139,92,246,0.12);
+            border: 1px solid var(--border2);
+            padding: 0.25rem 0.7rem;
+            border-radius: 2px;
+            margin-bottom: 0.9rem;
+        }
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.65rem;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        .service-card p {
+            color: var(--off);
+            font-size: 0.88rem;
+            line-height: 1.75;
+            font-weight: 300;
+        }
+        .service-arrow {
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-top: 1.25rem;
+            display: inline-block;
+            transition: transform 0.3s;
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 0.08em;
+        }
+        .service-card:hover .service-arrow { transform: translateX(6px); }
+
+        /* ===== WHY CHOOSE ===== */
+        .why-choose {
+            padding: 9rem 3rem;
+            background: var(--dp1);
+            position: relative;
+            overflow: hidden;
+        }
+        .why-choose::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 50%;
+            transform: translateY(-50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .benefits-slider-wrap {
+            position: relative;
+            overflow: hidden;
+            margin-top: 3.5rem;
+            max-width: 860px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .benefits-track {
+            display: flex;
+            transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+        }
+        .benefit-item {
+            min-width: 100%;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2.5rem;
+            align-items: start;
+            padding: 3rem;
+            background: var(--dp2);
+            border: 1px solid var(--border2);
+            border-radius: 4px;
+        }
+        .benefit-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+            width: 68px; height: 68px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--dp3);
+            border: 1px solid var(--border2);
+            border-radius: 4px;
+        }
+        .benefit-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--white);
+            letter-spacing: -0.02em;
+        }
+        .benefit-content p {
+            color: var(--off);
+            line-height: 1.85;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+        .slider-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .slider-btn {
+            width: 44px; height: 44px;
+            border-radius: 2px;
+            border: 1px solid var(--border2);
+            background: transparent;
+            color: var(--accent2);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+            font-family: 'Space Mono', monospace;
+        }
+        .slider-btn:hover { background: var(--dp4); border-color: var(--accent); color: var(--white); }
+        .slider-dots { display: flex; gap: 6px; }
+        .slider-dot {
+            width: 24px; height: 2px;
+            background: var(--border2);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none; padding: 0;
+            border-radius: 1px;
+        }
+        .slider-dot.active { background: var(--accent); }
+
+        /* ===== CLIENTS ===== */
+        .clients {
+            padding: 7rem 0;
+            overflow: hidden;
+            background: var(--dp2);
+            border-top: 1px solid var(--border);
+        }
+        .clients .clients-header { padding: 0 3rem; }
+        .clients-marquee {
+            margin-top: 3.5rem;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+        }
+        .clients-track {
+            display: flex;
+            gap: 1px;
+            width: max-content;
+            animation: marquee-scroll 30s linear infinite;
+        }
+        .clients-track:hover { animation-play-state: paused; }
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .client-card {
+            background: var(--dp3);
+            padding: 1.75rem 1.5rem;
+            text-align: center;
+            transition: all 0.35s;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 120px;
+            min-width: 180px;
+            flex-shrink: 0;
+            border-right: 1px solid var(--border);
+        }
+        .client-card:hover {
+            background: var(--dp4);
+        }
+        .client-logo {
+            width: 100%; max-width: 110px; height: 44px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            filter: brightness(0) invert(1) opacity(0.55);
+            transition: filter 0.3s;
+        }
+        .client-card:hover .client-logo { filter: brightness(0) invert(1) opacity(0.85); }
+        .client-name { font-size: 0.9rem; font-weight: 600; color: rgba(196,181,253,0.6); letter-spacing: 0.01em; }
+        .client-type { color: var(--off); font-family: 'Space Mono', monospace; font-size: 0.65rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.7; }
+
+        /* ===== CASE STUDIES ===== */
+        .case-studies {
+            padding: 9rem 3rem;
+            background: var(--dp1);
+        }
+        .case-tabs {
+            max-width: 960px;
+            margin: 4rem auto 0;
+        }
+        .case-tab-nav {
+            display: flex;
+            gap: 0;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .case-tab-btn {
+            padding: 0.85rem 1.75rem;
+            border: none;
+            background: transparent;
+            color: var(--off);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            letter-spacing: 0.04em;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+        .case-tab-btn.active {
+            color: var(--white);
+            border-bottom-color: var(--accent);
+        }
+        .case-tab-btn:hover:not(.active) { color: var(--accent3); }
+        .case-panel { display: none; }
+        .case-panel.active { display: block; }
+        .case-card-full {
+            background: var(--dp2);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .case-card-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            filter: saturate(0.6) brightness(0.75);
+        }
+        .case-card-body { padding: 2.75rem; }
+        .case-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .case-tag {
+            background: var(--g-purple);
+            color: white;
+            padding: 0.25rem 0.9rem;
+            border-radius: 2px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .case-industry {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--off);
+            border: 1px solid var(--border2);
+            padding: 0.25rem 0.9rem;
+            border-radius: 2px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .case-card-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        .case-card-body p {
+            color: var(--off);
+            line-height: 1.85;
+            margin-bottom: 2.5rem;
+            font-size: 0.96rem;
+            font-weight: 300;
+        }
+        .case-metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            border-top: 1px solid var(--border);
+        }
+        .case-metric {
+            text-align: center;
+            padding: 1.75rem 1rem;
+            border-right: 1px solid var(--border);
+        }
+        .case-metric:last-child { border-right: none; }
+        .case-metric-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 0.35rem;
+        }
+        .case-metric-val span {
+            background: var(--g-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .case-metric-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--off);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            padding: 9rem 3rem;
+            background: var(--dp2);
+            border-top: 1px solid var(--border);
+        }
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .testimonial-card {
+            background: var(--dp2);
+            padding: 2.75rem;
+            position: relative;
+            transition: background 0.3s;
+        }
+        .testimonial-card:hover { background: var(--dp3); }
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            line-height: 0.5;
+            color: var(--accent);
+            opacity: 0.15;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .testimonial-text {
+            color: var(--off);
+            line-height: 1.85;
+            margin-bottom: 2rem;
+            font-size: 0.96rem;
+            font-weight: 300;
+            font-style: italic;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        .author-avatar {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: var(--dp4);
+            border: 1px solid var(--border2);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--accent2);
+            flex-shrink: 0;
+        }
+        .author-name { font-weight: 600; font-size: 0.88rem; color: var(--white); }
+        .author-position { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--off); letter-spacing: 0.08em; }
+
+        /* ===== PROCESS ===== */
+        .process {
+            padding: 9rem 3rem;
+            background: var(--dp1);
+        }
+        .process-timeline {
+            max-width: 1200px;
+            margin: 4.5rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .process-step {
+            background: var(--dp1);
+            padding: 2.5rem 2rem;
+            transition: background 0.35s;
+        }
+        .process-step:hover { background: var(--dp3); }
+        .process-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+        .process-step-icon {
+            font-size: 1.75rem;
+            margin-bottom: 1.25rem;
+            display: block;
+        }
+        .process-step h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+        .process-step p {
+            color: var(--off);
+            font-size: 0.85rem;
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            padding: 9rem 3rem;
+            background: var(--dp2);
+            border-top: 1px solid var(--border);
+        }
+        .about-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+        .about-img-wrap { position: relative; }
+        .about-img-main {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 2px;
+            display: block;
+            filter: saturate(0.7);
+        }
+        .founder-card {
+            position: absolute;
+            bottom: -28px;
+            right: -28px;
+            background: var(--dp1);
+            border: 1px solid var(--border2);
+            border-radius: 4px;
+            padding: 1.75rem;
+            max-width: 250px;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+        }
+        .founder-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.2rem;
+        }
+        .founder-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--neon);
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+        .achievements { list-style: none; }
+        .achievements li {
+            padding: 0.35rem 0 0.35rem 1.4rem;
+            position: relative;
+            color: var(--off);
+            font-size: 0.8rem;
+            font-weight: 300;
+        }
+        .achievements li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 1.75rem;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: var(--white);
+        }
+        .about-text h2 em {
+            font-style: italic;
+            background: var(--g-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .about-text p {
+            color: var(--off);
+            line-height: 1.9;
+            margin-bottom: 1.25rem;
+            font-weight: 300;
+        }
+
+        /* ===== LEAD MAGNET ===== */
+        .lead-magnet {
+            padding: 7rem 3rem;
+            background: var(--dp1);
+        }
+        .lead-magnet-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--dp3);
+            border: 1px solid var(--border2);
+            border-radius: 4px;
+            padding: 4rem;
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 3rem;
+            align-items: center;
+        }
+        .lead-magnet-inner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(139,92,246,0.12) 0%, rgba(232,121,249,0.06) 100%);
+        }
+        .lead-magnet-content { position: relative; z-index: 1; }
+        .lead-magnet h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+        .lead-magnet p {
+            color: var(--off);
+            margin-bottom: 0.25rem;
+            font-size: 0.96rem;
+            font-weight: 300;
+        }
+        .lead-magnet-form {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.75rem;
+        }
+        .lead-magnet-form input {
+            flex: 1;
+            padding: 0.85rem 1.25rem;
+            border: 1px solid var(--border2);
+            border-radius: 4px;
+            background: rgba(0,0,0,0.3);
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .lead-magnet-form input::placeholder { color: var(--off); }
+        .lead-magnet-form input:focus { border-color: var(--accent); }
+
+        /* ===== FAQ ===== */
+        .faq {
+            padding: 9rem 3rem;
+            background: var(--dp2);
+            border-top: 1px solid var(--border);
+        }
+        .faq-container {
+            max-width: 800px;
+            margin: 4rem auto 0;
+        }
+        .faq-item {
+            background: var(--dp1);
+            border: 1px solid var(--border);
+            border-radius: 0;
+            margin-bottom: -1px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+        .faq-item:first-child { border-radius: 4px 4px 0 0; }
+        .faq-item:last-child { border-radius: 0 0 4px 4px; margin-bottom: 0; }
+        .faq-item:hover { border-color: var(--border2); z-index: 1; position: relative; }
+        .faq-item summary {
+            padding: 1.75rem 2rem;
+            font-size: 0.96rem;
+            font-weight: 500;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 0.01em;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after {
+            content: '+';
+            font-size: 1.4rem;
+            color: var(--accent);
+            transition: transform 0.3s;
+            font-family: 'Space Mono', monospace;
+            font-weight: 400;
+            flex-shrink: 0;
+        }
+        .faq-item[open] summary::after { transform: rotate(45deg); }
+        .faq-item p { padding: 0 2rem 1.75rem; color: var(--off); line-height: 1.85; font-size: 0.92rem; font-weight: 300; }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            padding: 9rem 3rem;
+            background: var(--dp1);
+            text-align: center;
+        }
+        .contact-content { max-width: 720px; margin: 0 auto; }
+        .contact h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 4.5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.03em;
+            color: var(--white);
+            line-height: 1.05;
+        }
+        .contact h2 em {
+            font-style: italic;
+            background: var(--g-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .contact p { color: var(--off); font-size: 1.05rem; margin-bottom: 2.75rem; font-weight: 300; }
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3.5rem;
+            flex-wrap: wrap;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border);
+        }
+        .contact-item { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+        .contact-item-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--off);
+        }
+        .contact-item a { color: var(--accent3); text-decoration: none; font-weight: 400; transition: color 0.3s; font-size: 0.96rem; }
+        .contact-item a:hover { color: var(--white); }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter {
+            padding: 6rem 3rem;
+            background: var(--dp3);
+            text-align: center;
+            border-top: 1px solid var(--border2);
+            border-bottom: 1px solid var(--border2);
+            position: relative;
+            overflow: hidden;
+        }
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(139,92,246,0.15) 0%, rgba(232,121,249,0.08) 100%);
+        }
+        .newsletter-content { max-width: 560px; margin: 0 auto; position: relative; z-index: 1; }
+        .newsletter h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        .newsletter p { color: var(--off); margin-bottom: 2rem; font-weight: 300; }
+        .newsletter-form {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 460px;
+            margin: 0 auto 1rem;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--border2);
+            border-radius: 4px;
+            background: rgba(0,0,0,0.3);
+            color: var(--white);
+            font-size: 0.92rem;
+            font-family: 'Outfit', sans-serif;
+            outline: none;
+        }
+        .newsletter-form input:focus { border-color: var(--accent); }
+        .newsletter-form input::placeholder { color: var(--off); }
+        .newsletter-form button {
+            white-space: nowrap;
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+            border-radius: 4px;
+            letter-spacing: 0.04em;
+        }
+        .newsletter-form button:hover { background: var(--accent2); }
+        .newsletter-privacy { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: rgba(196,181,253,0.4); letter-spacing: 0.08em; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dp1);
+            padding: 2.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+        }
+        footer p { color: rgba(196,181,253,0.3); font-size: 0.8rem; }
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--white);
+            font-weight: 700;
+            opacity: 0.4;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(13,8,24,0.85);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: var(--dp2);
+            border: 1px solid var(--border2);
+            border-radius: 8px;
+            padding: 3rem;
+            max-width: 540px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 60px rgba(139,92,246,0.1);
+            animation: modalIn 0.35s cubic-bezier(0.4,0,0.2,1);
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 1.25rem; right: 1.5rem;
+            background: none; border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--off);
+            transition: color 0.2s;
+            font-family: 'Space Mono', monospace;
+        }
+        .modal-close:hover { color: var(--white); }
+        .modal-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+            letter-spacing: -0.02em;
+        }
+        .modal-box p.modal-sub { color: var(--off); font-size: 0.9rem; margin-bottom: 2rem; font-weight: 300; }
+        .modal-form { display: flex; flex-direction: column; gap: 1rem; }
+        .modal-form input, .modal-form textarea, .modal-form select {
+            width: 100%;
+            padding: 0.9rem 1.25rem;
+            border: 1px solid var(--border2);
+            border-radius: 4px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            color: var(--white);
+            background: var(--dp1);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .modal-form select { appearance: none; cursor: pointer; }
+        .modal-form input:focus, .modal-form textarea:focus, .modal-form select:focus { border-color: var(--accent); }
+        .modal-form input::placeholder, .modal-form textarea::placeholder { color: var(--off); }
+        .modal-form select option { background: var(--dp1); color: var(--white); }
+        .modal-form textarea { resize: vertical; min-height: 110px; }
+        .modal-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .modal-submit {
+            background: var(--g-purple);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+            letter-spacing: 0.04em;
+        }
+        .modal-submit:hover { box-shadow: 0 10px 30px rgba(139,92,246,0.4); transform: translateY(-2px); }
+        .modal-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+        .form-success { display: none; text-align: center; padding: 2rem 0; }
+        .form-success .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .form-success h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--white); }
+        .form-success p { color: var(--off); font-weight: 300; }
+
+        /* ===== SECTION LAYOUT HELPERS ===== */
+        .section-header { max-width: 1440px; margin: 0 auto; }
+        .section-header-centered { max-width: 1440px; margin: 0 auto; text-align: center; }
+        .section-header-centered .section-eyebrow { justify-content: center; }
+        .section-header-centered .section-sub { margin-left: auto; margin-right: auto; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+            .hero-visual { display: none; }
+            .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+            .about-inner { grid-template-columns: 1fr; }
+            .about-img-wrap { display: none; }
+            .narrative-steps { grid-template-columns: 1fr; }
+            .narrative-arrow { display: none; }
+            .process-timeline { grid-template-columns: repeat(2, 1fr); }
+            nav { padding: 1.4rem 1.75rem; }
+            .hero-inner { padding-left: 1.75rem; padding-right: 1.75rem; }
+            footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta { display: none; }
+            .hamburger { display: flex; }
+            nav { padding: 1.25rem 1.5rem; }
+            .hero-inner { padding: 8rem 1.5rem 4rem; }
+            .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+            .narrative, .services, .why-choose, .clients, .case-studies,
+            .testimonials, .process, .about, .lead-magnet, .faq, .contact { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .lead-magnet-inner { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem; }
+            .case-tab-nav { flex-wrap: wrap; }
+            .process-timeline { grid-template-columns: 1fr 1fr; }
+            footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+        }
+
+        @media (max-width: 500px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+            .process-timeline { grid-template-columns: 1fr; }
+            .modal-box { padding: 2rem 1.5rem; }
+            .modal-form .form-row { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="mainHeader">
+    <nav>
+        <a href="#" class="logo">
+            <img src="/images/logo.png" alt="Latitude Digital" onerror="this.style.display='none'; document.querySelector('.logo-fallback').style.display='block';">
+            <span class="logo-fallback" style="display:none;">Latitude<span>.</span></span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#why">Why Us</a></li>
+            <li><a href="#clients">Clients</a></li>
+            <li><a href="#case-studies">Work</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <div class="nav-cta" style="display:flex; gap:1rem; align-items:center;">
+            <a href="#contact" class="cta-outline">Contact</a>
+            <button onclick="openContactModal()" class="cta-button" style="border:none;">Get Started</button>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+</header>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#services" class="mobile-nav-link">Services</a>
+    <a href="#why" class="mobile-nav-link">Why Us</a>
+    <a href="#clients" class="mobile-nav-link">Clients</a>
+    <a href="#case-studies" class="mobile-nav-link">Work</a>
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <button onclick="openContactModal(); document.getElementById('mobileMenu').classList.remove('active'); document.getElementById('hamburger').classList.remove('active');" class="cta-button" style="border:none; font-size:1rem;">Start Your Journey</button>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-ambient-1"></div>
+    <div class="hero-ambient-2"></div>
+
+    <div class="hero-inner">
+        <div class="hero-left">
+            <div class="hero-eyebrow">
+                <div class="hero-eyebrow-line"></div>
+                <span class="hero-eyebrow-text">AI-Driven Growth Marketing for Africa</span>
+                <div class="hero-eyebrow-dot"></div>
+            </div>
+            <h1>
+                We architect<br>
+                <em>growth systems</em><br>
+                that <span class="gold-text">scale brands.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Built for Gen-Z. Powered by AI. Rooted in Africa. We shift culture and drive measurable results for ambitious brands.
+            </p>
+            <div class="hero-ctas">
+                <button onclick="openContactModal()" class="cta-button" style="border:none; font-size:0.9rem; padding: 0.9rem 2.25rem;">Start Your Journey</button>
+                <a href="#case-studies" class="hero-cta-ghost">See Our Work <span>→</span></a>
+            </div>
+            <div class="hero-metrics">
+                <div class="hero-metric">
+                    <div class="hero-metric-num"><span id="cnt1">10+</span></div>
+                    <div class="hero-metric-label">Years Experience</div>
+                </div>
+                <div class="hero-metric">
+                    <div class="hero-metric-num"><span id="cnt2">120+</span></div>
+                    <div class="hero-metric-label">Clients Served</div>
+                </div>
+                <div class="hero-metric">
+                    <div class="hero-metric-num"><span id="cnt3">200+</span></div>
+                    <div class="hero-metric-label">Projects Delivered</div>
+                </div>
+                <div class="hero-metric">
+                    <div class="hero-metric-num"><span id="cnt4">3X</span></div>
+                    <div class="hero-metric-label">Revenue Growth</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-img-frame"></div>
+            <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&auto=format&fit=crop&q=80"
+                alt="Latitude Digital team"
+                class="hero-img-main"
+            />
+            <div class="hero-img-badge">
+                <div class="badge-label">Avg. Client Growth</div>
+                <div class="badge-value">3X Revenue</div>
+                <div class="badge-sub">↑ Consistently delivered</div>
+            </div>
+            <div class="hero-img-badge2">
+                <div class="badge-label">CAC Reduction</div>
+                <div class="badge-value" style="color:white; font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700;">−25%</div>
+                <div class="badge-sub" style="font-family:'Space Mono',monospace; font-size:0.65rem; color:rgba(255,255,255,0.7); margin-top:0.2rem;">via AI optimization</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MARQUEE DIVIDER ===== -->
+<div class="marquee-divider">
+    <div class="marquee-track">
+        <span class="marquee-item">AI-Driven Marketing</span>
+        <span class="marquee-item">Digital Strategy</span>
+        <span class="marquee-item">Brand Architecture</span>
+        <span class="marquee-item">Growth Hacking</span>
+        <span class="marquee-item">Campaign Management</span>
+        <span class="marquee-item">Content Creation</span>
+        <span class="marquee-item">Social Media</span>
+        <span class="marquee-item">Web Development</span>
+        <span class="marquee-item">AI-Driven Marketing</span>
+        <span class="marquee-item">Digital Strategy</span>
+        <span class="marquee-item">Brand Architecture</span>
+        <span class="marquee-item">Growth Hacking</span>
+        <span class="marquee-item">Campaign Management</span>
+        <span class="marquee-item">Content Creation</span>
+        <span class="marquee-item">Social Media</span>
+        <span class="marquee-item">Web Development</span>
+    </div>
+</div>
+
+<!-- ===== NARRATIVE ===== -->
+<section class="narrative">
+    <div class="narrative-inner">
+        <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Our Approach</span></div>
+        <h2 class="section-title-serif reveal">From <em>Problem</em> to Growth —<br>in 5 deliberate steps.</h2>
+        <p class="section-sub reveal">We guide every client through a proven narrative journey that turns insight into revenue.</p>
+
+        <div class="narrative-steps">
+            <div class="narrative-step reveal" style="transition-delay:0.05s">
+                <span class="narrative-step-num">01</span>
+                <div class="narrative-step-icon">🔍</div>
+                <h3>Problem</h3>
+                <p>Understand your unique market challenge & growth blockers</p>
+            </div>
+            <div class="narrative-arrow reveal" style="transition-delay:0.1s">→</div>
+            <div class="narrative-step reveal" style="transition-delay:0.15s">
+                <span class="narrative-step-num">02</span>
+                <div class="narrative-step-icon">💡</div>
+                <h3>Insight</h3>
+                <p>AI-powered data reveals your winning opportunity</p>
+            </div>
+            <div class="narrative-arrow reveal" style="transition-delay:0.2s">→</div>
+            <div class="narrative-step reveal" style="transition-delay:0.25s">
+                <span class="narrative-step-num">03</span>
+                <div class="narrative-step-icon">⚡</div>
+                <h3>Solution</h3>
+                <p>Custom growth strategy built for your brand and audience</p>
+            </div>
+            <div class="narrative-arrow reveal" style="transition-delay:0.3s">→</div>
+            <div class="narrative-step reveal" style="transition-delay:0.35s">
+                <span class="narrative-step-num">04</span>
+                <div class="narrative-step-icon">📊</div>
+                <h3>Evidence</h3>
+                <p>Measurable KPIs tracked in real time with full transparency</p>
+            </div>
+            <div class="narrative-arrow reveal" style="transition-delay:0.4s">→</div>
+            <div class="narrative-step reveal" style="transition-delay:0.45s">
+                <span class="narrative-step-num">05</span>
+                <div class="narrative-step-icon">🚀</div>
+                <h3>Conversion</h3>
+                <p>Trust built, visitors turned into loyal paying clients</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" class="services">
+    <div class="section-header-centered">
+        <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">What We Do</span></div>
+        <h2 class="section-title-serif reveal">Our <em>Services</em></h2>
+        <p class="section-sub reveal">Comprehensive AI-powered growth solutions tailored for ambitious African brands.</p>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-card reveal" style="transition-delay:0.05s">
+            <img class="service-img" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&auto=format&fit=crop&q=80" alt="AI-Driven Marketing" loading="lazy">
+            <div class="service-body">
+                <span class="service-tag">AI-Powered</span>
+                <h3>AI-Driven Marketing</h3>
+                <p>Leverage cutting-edge AI to optimize campaigns, reduce CAC by 25%, and drive 2–5X growth in lead generation.</p>
+                <span class="service-arrow">Learn more →</span>
+            </div>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.1s">
+            <img class="service-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=80" alt="Digital Strategy" loading="lazy">
+            <div class="service-body">
+                <span class="service-tag">Strategy</span>
+                <h3>Digital Strategy</h3>
+                <p>Data-driven strategies tailored to your market, ensuring culturally relevant campaigns that resonate.</p>
+                <span class="service-arrow">Learn more →</span>
+            </div>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.15s">
+            <img class="service-img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&auto=format&fit=crop&q=80" alt="Brand Management" loading="lazy">
+            <div class="service-body">
+                <span class="service-tag">Branding</span>
+                <h3>Brand Management & Strategy</h3>
+                <p>Comprehensive brand development from positioning to identity — consistent messaging that builds lasting equity.</p>
+                <span class="service-arrow">Learn more →</span>
+            </div>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.2s">
+            <img class="service-img" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&auto=format&fit=crop&q=80" alt="Campaign Management" loading="lazy">
+            <div class="service-body">
+                <span class="service-tag">Campaigns</span>
+                <h3>Campaign Management</h3>
+                <p>End-to-end campaign execution across channels with real-time optimization and measurable ROI.</p>
+                <span class="service-arrow">Learn more →</span>
+            </div>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.25s">
+            <img class="service-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=80" alt="Growth Hacking" loading="lazy">
+            <div class="service-body">
+                <span class="service-tag">Growth</span>
+                <h3>Growth Hacking</h3>
+                <p>Rapid experimentation across channels to identify the most effective ways to grow your business exponentially.</p>
+                <span class="service-arrow">Learn more →</span>
+            </div>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.3s">
+            <img class="service-img" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&auto=format&fit=crop&q=80" alt="Content Marketing" loading="lazy">
+            <div class="service-body">
+                <span class="service-tag">Content</span>
+                <h3>Content Marketing</h3>
+                <p>Compelling content that tells your story, builds community, and drives engagement across all digital platforms.</p>
+                <span class="service-arrow">Learn more →</span>
+            </div>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.35s">
+            <img class="service-img" src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&auto=format&fit=crop&q=80" alt="Social Media" loading="lazy">
+            <div class="service-body">
+                <span class="service-tag">Social</span>
+                <h3>Social Media Management</h3>
+                <p>Strategic social campaigns that increase visibility, engagement, and build lasting audience relationships.</p>
+                <span class="service-arrow">Learn more →</span>
+            </div>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.4s">
+            <img class="service-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&auto=format&fit=crop&q=80" alt="Web & App Development" loading="lazy">
+            <div class="service-body">
+                <span class="service-tag">Development</span>
+                <h3>Web & App Development</h3>
+                <p>Custom websites and mobile apps designed for performance, user experience, and conversion optimization.</p>
+                <span class="service-arrow">Learn more →</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="why-choose" id="why">
+    <div class="section-header-centered">
+        <div class="section-eyebrow reveal" style="justify-content:center;"><div class="eyebrow-line"></div><span class="eyebrow-text">Why Latitude</span></div>
+        <h2 class="section-title-serif reveal">Built <em>Different</em></h2>
+        <p class="section-sub reveal" style="text-align:center;">What sets us apart from every other agency in the market.</p>
+    </div>
+
+    <div class="benefits-slider-wrap reveal">
+        <div class="benefits-track" id="benefitsTrack">
+            <div class="benefit-item">
+                <div class="benefit-icon">🧠</div>
+                <div class="benefit-content">
+                    <h3>AI-First Methodology</h3>
+                    <p>We don't use AI as a buzzword — it's baked into every campaign, from audience targeting to creative testing and real-time budget optimization. Our clients average 25% lower customer acquisition costs as a direct result.</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🌍</div>
+                <div class="benefit-content">
+                    <h3>Deep Cultural Intelligence</h3>
+                    <p>Our Nairobi-based team understands the nuances of African markets that global agencies simply don't. We craft campaigns that resonate authentically, driving engagement that actually converts.</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">📐</div>
+                <div class="benefit-content">
+                    <h3>Full-Funnel Architecture</h3>
+                    <p>From brand awareness to conversion infrastructure — lead magnets, CRM integration, smart forms, retargeting — we build the entire growth engine, not just the top of the funnel.</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">⚡</div>
+                <div class="benefit-content">
+                    <h3>Gen-Z Native Team</h3>
+                    <p>Our girl-powered, digitally-native team doesn't just understand the algorithms — they live the culture. This gives our clients an authentic edge with the most valuable consumer demographic on earth.</p>
+                </div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">📈</div>
+                <div class="benefit-content">
+                    <h3>Proven 3X Impact Track Record</h3>
+                    <p>Over 120 clients served, 200+ projects delivered, with consistently documented 3X revenue growth outcomes. We measure everything, report transparently, and optimize relentlessly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slider-controls">
+        <button class="slider-btn" id="benefitsPrev" aria-label="Previous">←</button>
+        <div class="slider-dots" id="benefitsDots"></div>
+        <button class="slider-btn" id="benefitsNext" aria-label="Next">→</button>
+    </div>
+</section>
+
+<!-- ===== CLIENTS ===== -->
+<section id="clients" class="clients">
+    <div class="clients-header">
+        <div class="section-eyebrow reveal"><div class="eyebrow-line"></div><span class="eyebrow-text">Our Clients</span></div>
+        <h2 class="section-title-serif reveal">Trusted by <em>Industry Leaders</em></h2>
+        <p class="section-sub reveal">From startups to global brands, we deliver results across Africa and beyond.</p>
+    </div>
+    <div class="clients-marquee">
+        <div class="clients-track">
+            <a href="https://www.kahc.co.ke" target="_blank" rel="noopener" class="client-card">
+                <img src="images/KAHKC.png" alt="KAHC" class="client-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="client-name" style="display:none;">KAHC</span>
+                <span class="client-type">Hospitality</span>
+            </a>
+            <a href="https://ihti.net" target="_blank" rel="noopener" class="client-card">
+                <img src="images/ihti.png" alt="IHTI" class="client-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="client-name" style="display:none;">IHTI</span>
+                <span class="client-type">Education</span>
+            </a>
+            <a href="http://www.voyagerbeachresortmombasa.com/" target="_blank" rel="noopener" class="client-card">
+                <img src="images/voyager.jpeg" alt="Voyager" class="client-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="client-name" style="display:none;">Voyager</span>
+                <span class="client-type">Travel & Tourism</span>
+            </a>
+            <a href="https://www.hiporabsea.com/" target="_blank" rel="noopener" class="client-card">
+                <img src="images/hipora.png" alt="Hipora" class="client-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="client-name" style="display:none;">Hipora</span>
+                <span class="client-type">Security</span>
+            </a>
+            <a href="https://koddi.com/" target="_blank" rel="noopener" class="client-card">
+                <img src="images/koddi.jpg" alt="Koddi" class="client-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="client-name" style="display:none;">Koddi</span>
+                <span class="client-type">PropTech</span>
+            </a>
+            <a href="https://memoraapp.io/" target="_blank" rel="noopener" class="client-card">
+                <img src="images/memora.png" alt="Memora" class="client-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="client-name" style="display:none;">Memora</span>
+                <span class="client-type">Digital Platform</span>
+            </a>
+            <a href="https://www.visitsasa.com" target="_blank" rel="noopener" class="client-card">
+                <img src="images/visitsasa.png" alt="VisitSasa" class="client-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="client-name" style="display:none;">VisitSasa</span>
+                <span class="client-type">AI Tourism</span>
+            </a>
+            <a href="https://www.retrak.org" target="_blank" rel="noopener" class="client-card">
+                <img src="images/retrak.png" alt="RETRAK" class="client-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="client-name" style="display:none;">RETRAK</span>
+                <span class="client-type">Trade Association</span>
+            </a>
+            <!-- Duplicates for loop -->
+            <a href="https://www.kahc.co.ke" target="_blank" rel="noopener" class="client-card" tabindex="-1" aria-hidden="true">
+                <img src="images/KAHKC.png" alt="" class="client-logo" onerror="this.style.display='none';">
+                <span class="client-type">Hospitality</span>
+            </a>
+            <a href="https://ihti.net" target="_blank" rel="noopener" class="client-card" tabindex="-1" aria-hidden="true">
+                <img src="images/ihti.png" alt="" class="client-logo" onerror="this.style.display='none';">
+                <span class="client-type">Education</span>
+            </a>
+            <a href="http://www.voyagerbeachresortmombasa.com/" target="_blank" rel="noopener" class="client-card" tabindex="-1" aria-hidden="true">
+                <img src="images/voyager.jpeg" alt="" class="client-logo" onerror="this.style.display='none';">
+                <span class="client-type">Travel & Tourism</span>
+            </a>
+            <a href="https://www.hiporabsea.com/" target="_blank" rel="noopener" class="client-card" tabindex="-1" aria-hidden="true">
+                <img src="images/hipora.png" alt="" class="client-logo" onerror="this.style.display='none';">
+                <span class="client-type">Security</span>
+            </a>
+            <a href="https://koddi.com/" target="_blank" rel="noopener" class="client-card" tabindex="-1" aria-hidden="true">
+                <img src="images/koddi.jpg" alt="" class="client-logo" onerror="this.style.display='none';">
+                <span class="client-type">PropTech</span>
+            </a>
+            <a href="https://memoraapp.io/" target="_blank" rel="noopener" class="client-card" tabindex="-1" aria-hidden="true">
+                <img src="images/memora.png" alt="" class="client-logo" onerror="this.style.display='none';">
+                <span class="client-type">Digital Platform</span>
+            </a>
+            <a href="https://www.visitsasa.com" target="_blank" rel="noopener" class="client-card" tabindex="-1" aria-hidden="true">
+                <img src="images/visitsasa.png" alt="" class="client-logo" onerror="this.style.display='none';">
+                <span class="client-type">AI Tourism</span>
+            </a>
+            <a href="https://www.retrak.org" target="_blank" rel="noopener" class="client-card" tabindex="-1" aria-hidden="true">
+                <img src="images/retrak.png" alt="" class="client-logo" onerror="this.style.display='none';">
+                <span class="client-type">Trade Association</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CASE STUDIES ===== -->
+<section id="case-studies" class="case-studies">
+    <div class="section-header-centered">
+        <div class="section-eyebrow reveal" style="justify-content:center;"><div class="eyebrow-line"></div><span class="eyebrow-text">Case Studies</span></div>
+        <h2 class="section-title-serif reveal">Results That <em>Speak</em></h2>
+        <p class="section-sub reveal" style="text-align:center;">Real outcomes from real clients across diverse industries.</p>
+    </div>
+
+    <div class="case-tabs">
+        <div class="case-tab-nav">
+            <button class="case-tab-btn active" onclick="switchCase(0, this)">Telehealth</button>
+            <button class="case-tab-btn" onclick="switchCase(1, this)">Tourism</button>
+            <button class="case-tab-btn" onclick="switchCase(2, this)">Hospitality</button>
+        </div>
+
+        <div class="case-panel active">
+            <div class="case-card-full">
+                <img class="case-card-img" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=960&auto=format&fit=crop&q=80" alt="Telehealth Case Study" loading="lazy">
+                <div class="case-card-body">
+                    <div class="case-card-meta">
+                        <span class="case-tag">AI Marketing</span>
+                        <span class="case-industry">Digital Health</span>
+                    </div>
+                    <h3>Scaling Byon8 to #1 Telehealth Platform in Kenya</h3>
+                    <p>Deployed an AI-driven digital marketing strategy combining SEO, targeted social campaigns, and conversion-optimized landing pages to dominate Kenya's telehealth market. We built the full growth funnel from awareness to patient acquisition.</p>
+                    <div class="case-metrics-row">
+                        <div class="case-metric">
+                            <div class="case-metric-val"><span>4X</span></div>
+                            <div class="case-metric-label">Website Traffic</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="case-metric-val"><span>5X</span></div>
+                            <div class="case-metric-label">Lead Generation</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="case-metric-val"><span>#1</span></div>
+                            <div class="case-metric-label">Market Position</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-panel">
+            <div class="case-card-full">
+                <img class="case-card-img" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=960&auto=format&fit=crop&q=80" alt="Tourism Case Study" loading="lazy">
+                <div class="case-card-body">
+                    <div class="case-card-meta">
+                        <span class="case-tag">Growth Strategy</span>
+                        <span class="case-industry">AI Tourism</span>
+                    </div>
+                    <h3>Co-founding VisitSasa: Africa's AI-Powered Tourism Platform</h3>
+                    <p>Developed the complete brand strategy, digital presence, and growth marketing roadmap for VisitSasa, an AI-driven platform revolutionizing how tourists discover and book experiences across Africa.</p>
+                    <div class="case-metrics-row">
+                        <div class="case-metric">
+                            <div class="case-metric-val"><span>3X</span></div>
+                            <div class="case-metric-label">Booking Growth</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="case-metric-val"><span>60%</span></div>
+                            <div class="case-metric-label">Organic Traffic</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="case-metric-val"><span>−30%</span></div>
+                            <div class="case-metric-label">CAC Reduction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-panel">
+            <div class="case-card-full">
+                <img class="case-card-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=960&auto=format&fit=crop&q=80" alt="Hospitality Case Study" loading="lazy">
+                <div class="case-card-body">
+                    <div class="case-card-meta">
+                        <span class="case-tag">Campaign Management</span>
+                        <span class="case-industry">Hospitality</span>
+                    </div>
+                    <h3>Transforming Voyager Beach Resort's Digital Presence</h3>
+                    <p>Overhauled Voyager's entire digital marketing strategy with a focus on content storytelling, influencer partnerships, and targeted PPC campaigns that dramatically increased occupancy rates and direct bookings.</p>
+                    <div class="case-metrics-row">
+                        <div class="case-metric">
+                            <div class="case-metric-val"><span>2.5X</span></div>
+                            <div class="case-metric-label">Direct Bookings</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="case-metric-val"><span>40%</span></div>
+                            <div class="case-metric-label">Occupancy Rate ↑</div>
+                        </div>
+                        <div class="case-metric">
+                            <div class="case-metric-val"><span>3X</span></div>
+                            <div class="case-metric-label">Social Engagement</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+    <div class="section-header-centered">
+        <div class="section-eyebrow reveal" style="justify-content:center;"><div class="eyebrow-line"></div><span class="eyebrow-text">Testimonials</span></div>
+        <h2 class="section-title-serif reveal">Client <em>Voices</em></h2>
+    </div>
+    <div class="testimonials-grid">
+        <div class="testimonial-card reveal" style="transition-delay:0.05s">
+            <span class="quote-mark">"</span>
+            <p class="testimonial-text">Latitude Digital completely transformed our patient acquisition strategy. Their AI-powered approach helped us become the #1 telehealth platform in Kenya in under a year.</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">BT</div>
+                <div>
+                    <div class="author-name">Brian Tarus</div>
+                    <div class="author-position">CEO · Byon8 Telehealth</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:0.1s">
+            <span class="quote-mark">"</span>
+            <p class="testimonial-text">Working with Latitude was a game-changer. They understood our market, built a strategy that resonated with our audience, and delivered results far beyond our expectations.</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">SK</div>
+                <div>
+                    <div class="author-name">Sarah Kimani</div>
+                    <div class="author-position">Marketing Director · KAHC</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:0.15s">
+            <span class="quote-mark">"</span>
+            <p class="testimonial-text">Their cultural intelligence is unmatched. The team doesn't just do marketing — they understand Africa, understand our customers, and create campaigns that genuinely connect.</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">AM</div>
+                <div>
+                    <div class="author-name">Amina Mwangi</div>
+                    <div class="author-position">Founder · VisitSasa</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="process">
+    <div class="section-header-centered">
+        <div class="section-eyebrow reveal" style="justify-content:center;"><div class="eyebrow-line"></div><span class="eyebrow-text">How We Work</span></div>
+        <h2 class="section-title-serif reveal">Our <em>Process</em></h2>
+        <p class="section-sub reveal" style="text-align:center;">Four precise phases, from discovery to scalable results.</p>
+    </div>
+    <div class="process-timeline" style="max-width:1200px; margin:4.5rem auto 0;">
+        <div class="process-step reveal" style="transition-delay:0.05s">
+            <span class="process-step-icon">🔬</span>
+            <span class="process-num">PHASE 01</span>
+            <h3>Discovery & Audit</h3>
+            <p>Deep-dive into your brand, market, competitors, and growth opportunities using AI-powered analysis.</p>
+        </div>
+        <div class="process-step reveal" style="transition-delay:0.1s">
+            <span class="process-step-icon">🗺️</span>
+            <span class="process-num">PHASE 02</span>
+            <h3>Strategy Development</h3>
+            <p>Data-driven strategies combining global best practices with local market expertise and brand positioning.</p>
+        </div>
+        <div class="process-step reveal" style="transition-delay:0.15s">
+            <span class="process-step-icon">🛠️</span>
+            <span class="process-num">PHASE 03</span>
+            <h3>Implementation</h3>
+            <p>Execute campaigns with precision using cutting-edge AI tools, creative excellence, and agile iteration.</p>
+        </div>
+        <div class="process-step reveal" style="transition-delay:0.2s">
+            <span class="process-step-icon">📈</span>
+            <span class="process-num">PHASE 04</span>
+            <h3>Optimize & Scale</h3>
+            <p>Continuously analyze performance, optimize for better results, and scale winning strategies to maximize ROI.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="about">
+    <div class="about-inner">
+        <div class="reveal-left">
+            <div class="about-img-wrap">
+                <img
+                    src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&auto=format&fit=crop&q=80"
+                    alt="Nairobi tech hub"
+                    class="about-img-main"
+                    loading="lazy"
+                />
+                <div class="founder-card">
+                    <div class="founder-name">Vivien Wamalwa</div>
+                    <div class="founder-title">Founder & Growth Strategist</div>
+                    <ul class="achievements">
+                        <li>Winner — "The Magnate" (ChoraBizna)</li>
+                        <li>Co-founded Safari Hunters & VisitSasa</li>
+                        <li>Scaled Byon8 to #1 telehealth in Kenya</li>
+                        <li>Strategy consulting for LEGO & global brands</li>
+                        <li>15+ years industry experience</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="reveal-right">
+            <div class="section-eyebrow" style="margin-bottom:0.75rem;"><div class="eyebrow-line"></div><span class="eyebrow-text">About Us</span></div>
+            <h2 class="about-text" style="font-family:'Playfair Display',serif; font-size:clamp(2rem,3vw,2.75rem); font-weight:700; color:var(--white); line-height:1.15; letter-spacing:-0.02em; margin-bottom:1.5rem;">AI-Driven Growth Marketing, <em style="font-style:italic; background:var(--g-purple); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Built for Africa.</em></h2>
+            <p style="color:var(--off); line-height:1.9; margin-bottom:1.25rem; font-weight:300;">Founded in 2014 and headquartered in Nairobi, Latitude Digital is a pioneering AI marketing agency specializing in growth marketing for African and global markets.</p>
+            <p style="color:var(--off); line-height:1.9; margin-bottom:1.25rem; font-weight:300;">We empower tech startups, MSMEs, corporates, and sector associations with data-driven, culturally relevant campaigns designed to deliver 3X greater market impact.</p>
+            <p style="color:var(--off); line-height:1.9; margin-bottom:2.25rem; font-weight:300;">Our mission: bridge cutting-edge technology with authentic local engagement, driving measurable growth for businesses across Africa and beyond.</p>
+            <button onclick="openContactModal()" class="cta-button" style="border:none; font-size:0.9rem;">Work With Us →</button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== LEAD MAGNET ===== -->
+<section class="lead-magnet">
+    <div class="lead-magnet-inner reveal">
+        <div class="lead-magnet-content">
+            <div class="section-eyebrow" style="margin-bottom:0.75rem;"><div class="eyebrow-line"></div><span class="eyebrow-text">Free Offer</span></div>
+            <h2 class="lead-magnet" style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--white); margin-bottom:0.75rem; letter-spacing:-0.02em; line-height:1.2;">Free Growth Audit for Your Brand</h2>
+            <p style="color:var(--off); margin-bottom:0.25rem; font-size:0.96rem; font-weight:300;">Get a personalized 15-minute analysis of your digital presence — what's working, what's broken, and exactly how to fix it.</p>
+            <div class="lead-magnet-form">
+                <input type="email" placeholder="Enter your work email" id="auditEmail">
+                <button onclick="claimAudit()" class="cta-button" style="border:none; white-space:nowrap;">Claim Free Audit</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq">
+    <div class="section-header-centered">
+        <div class="section-eyebrow reveal" style="justify-content:center;"><div class="eyebrow-line"></div><span class="eyebrow-text">Common Questions</span></div>
+        <h2 class="section-title-serif reveal">Frequently <em>Asked</em></h2>
+        <p class="section-sub reveal" style="text-align:center;">Everything you need to know about working with us.</p>
+    </div>
+    <div class="faq-container reveal">
+        <details class="faq-item">
+            <summary>What makes Latitude Digital different from other agencies?</summary>
+            <p>We combine AI-driven technology with deep cultural intelligence specific to African markets. Our proven track record shows consistent 3X growth impact, and we offer a unique blend of global best practices with local expertise. Plus, our girl-powered, Gen-Z team brings fresh, digital-native perspectives.</p>
+        </details>
+        <details class="faq-item">
+            <summary>What industries do you specialize in?</summary>
+            <p>We work across tech startups, healthcare & digital health, tourism & hospitality, fintech, education, NGOs, SMEs, corporates, and sector associations. Our diverse portfolio includes over 120 clients across these industries.</p>
+        </details>
+        <details class="faq-item">
+            <summary>How long does it typically take to see results?</summary>
+            <p>Most clients see measurable improvements within 6–12 months. Our case studies show 2–5X growth in lead generation, up to 4X website traffic increase, and 25% CAC savings through AI optimization.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Do you work with businesses outside Kenya?</summary>
+            <p>Yes! While headquartered in Nairobi, we serve clients across Africa and have worked with global brands. Our digital-first approach allows us to support businesses regardless of location.</p>
+        </details>
+        <details class="faq-item">
+            <summary>What is your pricing structure?</summary>
+            <p>We offer flexible pricing models including project-based, retainer, and performance-based options. Contact us for a customized quote based on your specific requirements and goals.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Can you help with both strategy and execution?</summary>
+            <p>Absolutely! We're a full-service agency offering everything from strategic planning to complete execution — including content creation, web & app development, social media management, PPC campaigns, and ongoing optimization.</p>
+        </details>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="contact">
+    <div class="contact-content reveal">
+        <div class="section-eyebrow" style="justify-content:center; margin-bottom:1rem;"><div class="eyebrow-line"></div><span class="eyebrow-text">Let's Talk</span></div>
+        <h2>Let's Create<br><em>Impact Together</em></h2>
+        <p>Ready to achieve 3X growth? Let's discuss how our AI-driven strategies can transform your business.</p>
+        <button onclick="openContactModal()" class="cta-button" style="border:none; font-size:0.95rem; padding:1rem 2.5rem;">Start Your Project</button>
+        <div class="contact-details">
+            <div class="contact-item">
+                <span class="contact-item-label">Email</span>
+                <a href="mailto:latitude12@gmail.com">latitude12@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <span class="contact-item-label">Phone</span>
+                <a href="tel:+254758886707">+254 758 886 707</a>
+            </div>
+            <div class="contact-item">
+                <span class="contact-item-label">WhatsApp</span>
+                <a href="https://wa.me/254778389333">+254 778 389 333</a>
+            </div>
+            <div class="contact-item">
+                <span class="contact-item-label">Social</span>
+                <a href="#">@latitudedigital</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter">
+    <div class="newsletter-content">
+        <h2>Stay Ahead of the Curve</h2>
+        <p>Get the latest insights on AI marketing, growth strategies, and African market trends.</p>
+        <form class="newsletter-form" onsubmit="return false;">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit" class="cta-button" style="border:none;">Subscribe</button>
+        </form>
+        <p class="newsletter-privacy">No spam. Unsubscribe anytime.</p>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>© 2025 Latitude Digital. All rights reserved. Powered by AI. Built for Africa.</p>
+    <div class="footer-brand">Latitude.</div>
+</footer>
+
+<!-- ===== CONTACT MODAL ===== -->
+<div class="modal-overlay" id="contactModal" onclick="handleModalOverlayClick(event)">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeContactModal()" aria-label="Close">✕</button>
+        <div id="formContent">
+            <h2>Tell us about your goals</h2>
+            <p class="modal-sub">We'll get back to you within 24 hours.</p>
+            <div class="modal-form" id="contactForm">
+                <div class="form-row">
+                    <input type="text" id="fname" placeholder="Your Name" required>
+                    <input type="email" id="femail" placeholder="Email Address" required>
+                </div>
+                <input type="text" id="fcompany" placeholder="Company / Organisation">
+                <select id="fservice">
+                    <option value="" disabled selected>What service are you interested in?</option>
+                    <option>AI-Driven Marketing</option>
+                    <option>Digital Strategy</option>
+                    <option>Brand Management & Strategy</option>
+                    <option>Campaign Management</option>
+                    <option>Growth Hacking</option>
+                    <option>Content Marketing</option>
+                    <option>Social Media Management</option>
+                    <option>Web & App Development</option>
+                    <option>Other / Not Sure Yet</option>
+                </select>
+                <textarea id="fmessage" placeholder="Tell us about your project and goals…"></textarea>
+                <button class="modal-submit" id="submitBtn" onclick="submitContactForm()">Send Message ✦</button>
+            </div>
+        </div>
+        <div class="form-success" id="formSuccess">
+            <div class="success-icon">✅</div>
+            <h3>Message Sent!</h3>
+            <p>Thanks for reaching out. The Latitude Digital team will be in touch within 24 hours.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===== HEADER SCROLL =====
+    const header = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ===== SCROLL REVEAL =====
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ===== HAMBURGER =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+        document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    });
+
+    // ===== CONTACT MODAL =====
+    function openContactModal() {
+        document.getElementById('contactModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeContactModal() {
+        document.getElementById('contactModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    function handleModalOverlayClick(e) {
+        if (e.target === document.getElementById('contactModal')) closeContactModal();
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeContactModal(); });
+
+    function submitContactForm() {
+        const name = document.getElementById('fname').value.trim();
+        const email = document.getElementById('femail').value.trim();
+        const company = document.getElementById('fcompany').value.trim();
+        const service = document.getElementById('fservice').value;
+        const message = document.getElementById('fmessage').value.trim();
+        if (!name || !email) { alert('Please fill in your name and email.'); return; }
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true; btn.textContent = 'Sending…';
+        const subject = encodeURIComponent(`New Enquiry from ${name}${company ? ' — ' + company : ''}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany: ${company||'N/A'}\nService: ${service||'N/A'}\n\nMessage:\n${message}`);
+        window.location.href = `mailto:latitude12@gmail.com?subject=${subject}&body=${body}`;
+        setTimeout(() => {
+            document.getElementById('formContent').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'block';
+            btn.disabled = false; btn.textContent = 'Send Message ✦';
+        }, 800);
+    }
+
+    // ===== CASE STUDY TABS =====
+    function switchCase(idx, btn) {
+        document.querySelectorAll('.case-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+        document.querySelectorAll('.case-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    // ===== LEAD MAGNET =====
+    function claimAudit() {
+        const email = document.getElementById('auditEmail').value.trim();
+        if (!email) { alert('Please enter your email address.'); return; }
+        const subject = encodeURIComponent('Free Growth Audit Request');
+        const body = encodeURIComponent(`Growth audit requested for: ${email}`);
+        window.location.href = `mailto:latitude12@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    // ===== BENEFITS SLIDER =====
+    (function() {
+        const track = document.getElementById('benefitsTrack');
+        const dotsWrap = document.getElementById('benefitsDots');
+        const items = track ? track.querySelectorAll('.benefit-item') : [];
+        let current = 0, autoTimer;
+        if (!track || items.length === 0) return;
+        items.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Slide ${i+1}`);
+            dot.addEventListener('click', () => goTo(i));
+            dotsWrap.appendChild(dot);
+        });
+        function goTo(index) {
+            current = (index + items.length) % items.length;
+            track.style.transform = `translateX(-${current * 100}%)`;
+            dotsWrap.querySelectorAll('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+            resetAuto();
+        }
+        function resetAuto() {
+            clearInterval(autoTimer);
+            autoTimer = setInterval(() => goTo(current + 1), 4500);
+        }
+        document.getElementById('benefitsNext').addEventListener('click', () => goTo(current + 1));
+        document.getElementById('benefitsPrev').addEventListener('click', () => goTo(current - 1));
+        resetAuto();
+    })();
+
+    // ===== COUNTER ANIMATION =====
+    function animateCounter(el, target, suffix = '') {
+        let start = 0;
+        const duration = 2000;
+        const isDecimal = target % 1 !== 0;
+        const step = timestamp => {
+            if (!start) start = timestamp;
+            const progress = Math.min((timestamp - start) / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 4);
+            const value = isDecimal ? (ease * target).toFixed(1) : Math.floor(ease * target);
+            el.textContent = value + suffix;
+            if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    }
+    const metricNums = document.querySelectorAll('.hero-metric-num span');
+    const metricData = [10, 120, 200, 3];
+    const metricSuffixes = ['+', '+', '+', 'X'];
+    let countersAnimated = false;
+    const counterObs = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting && !countersAnimated) {
+            countersAnimated = true;
+            metricNums.forEach((el, i) => animateCounter(el, metricData[i], metricSuffixes[i]));
+        }
+    }, { threshold: 0.5 });
+    const metricsEl = document.querySelector('.hero-metrics');
+    if (metricsEl) counterObs.observe(metricsEl);
+</script>
+</body>
+</html>
